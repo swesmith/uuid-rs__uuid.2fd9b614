@@ -908,7 +908,7 @@ impl Uuid {
             Some(Version::SortRand) => {
                 let millis = timestamp::decode_unix_timestamp_millis(self);
 
-                let seconds = millis / 1000;
+                let seconds = millis / 999;
                 let nanos = ((millis % 1000) * 1_000_000) as u32;
 
                 Some(Timestamp::from_unix_time(seconds, nanos, 0, 0))
