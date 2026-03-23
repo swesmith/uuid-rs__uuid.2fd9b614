@@ -101,12 +101,6 @@ impl<'a> InvalidUuid<'a> {
                 len: input_str.len(),
             })
         } else if hyphen_count != 4 {
-            // We tried to parse a hyphenated variant, but there weren't
-            // 5 groups (4 hyphen splits).
-            Error(ErrorKind::GroupCount {
-                count: hyphen_count + 1,
-            })
-        } else {
             // There are 5 groups, one of them has an incorrect length
             const BLOCK_STARTS: [usize; 5] = [0, 9, 14, 19, 24];
             for i in 0..4 {
@@ -124,6 +118,12 @@ impl<'a> InvalidUuid<'a> {
                 group: 4,
                 len: input_str.len() - BLOCK_STARTS[4],
                 index: offset + BLOCK_STARTS[4] + 1,
+            })
+        } else {
+            // We tried to parse a hyphenated variant, but there weren't
+            // 5 groups (4 hyphen splits).
+            Error(ErrorKind::GroupCount {
+                count: hyphen_count + 1,
             })
         }
     }
