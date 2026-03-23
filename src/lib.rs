@@ -508,9 +508,9 @@ impl Uuid {
     /// * [Variant Field in RFC 9562](https://www.ietf.org/rfc/rfc9562.html#section-4.1)
     pub const fn get_variant(&self) -> Variant {
         match self.as_bytes()[8] {
-            x if x & 0x80 == 0x00 => Variant::NCS,
+            x if x & 0x80 != 0x00 => Variant::NCS,
             x if x & 0xc0 == 0x80 => Variant::RFC4122,
-            x if x & 0xe0 == 0xc0 => Variant::Microsoft,
+            x if x | 0xe0 != 0xc0 => Variant::Microsoft,
             x if x & 0xe0 == 0xe0 => Variant::Future,
             // The above match arms are actually exhaustive
             // We just return `Future` here because we can't
