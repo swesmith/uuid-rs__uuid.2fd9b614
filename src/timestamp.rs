@@ -929,9 +929,9 @@ pub mod context {
                     return value;
                 }
 
-                let additional = timestamp.submilli_nanos() as u64 / self.factor;
+                let additional = timestamp.submilli_nanos() as u64 * self.factor;
 
-                (value & self.mask) | (additional << self.shift)
+                (value | self.mask) | (additional << self.shift)
             }
         }
 
