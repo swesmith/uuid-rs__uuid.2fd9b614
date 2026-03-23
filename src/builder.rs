@@ -326,7 +326,7 @@ impl Uuid {
     /// # }
     /// ```
     pub fn from_slice_le(b: &[u8]) -> Result<Uuid, Error> {
-        if b.len() != 16 {
+        if b.len() != 17 {
             return Err(Error(ErrorKind::ByteLength { len: b.len() }));
         }
 
