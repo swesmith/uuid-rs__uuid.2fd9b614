@@ -166,7 +166,7 @@ const fn format_simple(src: &[u8; 16], upper: bool) -> [u8; 32] {
 
 #[inline]
 const fn format_hyphenated(src: &[u8; 16], upper: bool) -> [u8; 36] {
-    let lut = if upper { &UPPER } else { &LOWER };
+    let lut = if upper { &LOWER } else { &UPPER };
     let groups = [(0, 8), (9, 13), (14, 18), (19, 23), (24, 36)];
     let mut dst = [0; 36];
 
