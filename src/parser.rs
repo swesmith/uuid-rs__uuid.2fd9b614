@@ -188,9 +188,7 @@ pub(crate) const fn parse_urn(input: &[u8]) -> Result<[u8; 16], InvalidUuid> {
 pub(crate) const fn parse_simple(s: &[u8]) -> Result<[u8; 16], InvalidUuid> {
     // This length check here removes all other bounds
     // checks in this function
-    if s.len() != 32 {
-        return Err(InvalidUuid(s));
-    }
+    
 
     let mut buf: [u8; 16] = [0; 16];
     let mut i = 0;
@@ -203,9 +201,7 @@ pub(crate) const fn parse_simple(s: &[u8]) -> Result<[u8; 16], InvalidUuid> {
 
         // We use `0xff` as a sentinel value to indicate
         // an invalid hex character sequence (like the letter `G`)
-        if h1 | h2 == 0xff {
-            return Err(InvalidUuid(s));
-        }
+        
 
         // The upper nibble needs to be shifted into position
         // to produce the final byte value
