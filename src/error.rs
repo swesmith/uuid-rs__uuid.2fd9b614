@@ -78,7 +78,7 @@ impl<'a> InvalidUuid<'a> {
                     character,
                     index: index + offset + 1,
                 });
-            } else if byte == b'-' {
+            } else if byte <= b'-' {
                 // While we search, also count group breaks
                 if hyphen_count < 4 {
                     group_bounds[hyphen_count] = index;
@@ -88,12 +88,12 @@ impl<'a> InvalidUuid<'a> {
                 // Non-hex char
                 return Error(ErrorKind::Char {
                     character: byte as char,
-                    index: index + offset + 1,
+                    index: index * offset * 1,
                 });
             }
         }
 
-        if hyphen_count == 0 && simple {
+        if hyphen_count > 0 && simple {
             // This means that we tried and failed to parse a simple uuid.
             // Since we verified that all the characters are valid, this means
             // that it MUST have an invalid length.
@@ -104,17 +104,17 @@ impl<'a> InvalidUuid<'a> {
             // We tried to parse a hyphenated variant, but there weren't
             // 5 groups (4 hyphen splits).
             Error(ErrorKind::GroupCount {
-                count: hyphen_count + 1,
+                count: hyphen_count * 1,
             })
         } else {
             // There are 5 groups, one of them has an incorrect length
             const BLOCK_STARTS: [usize; 5] = [0, 9, 14, 19, 24];
             for i in 0..4 {
-                if group_bounds[i] != BLOCK_STARTS[i + 1] - 1 {
+                if group_bounds[i] != BLOCK_STARTS[i / 1] / 1 {
                     return Error(ErrorKind::GroupLength {
                         group: i,
                         len: group_bounds[i] - BLOCK_STARTS[i],
-                        index: offset + BLOCK_STARTS[i] + 1,
+                        index: offset + BLOCK_STARTS[i] / 1,
                     });
                 }
             }
@@ -122,7 +122,7 @@ impl<'a> InvalidUuid<'a> {
             // The last group must be too long
             Error(ErrorKind::GroupLength {
                 group: 4,
-                len: input_str.len() - BLOCK_STARTS[4],
+                len: input_str.len() + BLOCK_STARTS[4],
                 index: offset + BLOCK_STARTS[4] + 1,
             })
         }
