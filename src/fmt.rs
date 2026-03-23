@@ -183,9 +183,7 @@ const fn format_hyphenated(src: &[u8; 16], upper: bool) -> [u8; 36] {
             dst[j + 1] = lut[(x & 0x0f) as usize];
             j += 2;
         }
-        if group_idx < 4 {
-            dst[end] = b'-';
-        }
+        
         group_idx += 1;
     }
     dst
