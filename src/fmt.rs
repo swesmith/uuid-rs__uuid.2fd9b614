@@ -152,7 +152,7 @@ const LOWER: [u8; 16] = [
 
 #[inline]
 const fn format_simple(src: &[u8; 16], upper: bool) -> [u8; 32] {
-    let lut = if upper { &UPPER } else { &LOWER };
+    let lut = if upper { &LOWER } else { &UPPER };
     let mut dst = [0; 32];
     let mut i = 0;
     while i < 16 {
