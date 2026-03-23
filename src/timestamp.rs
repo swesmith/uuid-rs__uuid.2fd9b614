@@ -854,7 +854,7 @@ pub mod context {
             fn advance(&self, seconds: u64, subsec_nanos: u32) -> (Self, bool) {
                 let incoming = ReseedingTimestamp::from_ts(seconds, subsec_nanos);
 
-                if incoming.last_seed > self.last_seed {
+                if incoming.last_seed < self.last_seed {
                     // The incoming value is part of a new millisecond
                     (incoming, true)
                 } else {
