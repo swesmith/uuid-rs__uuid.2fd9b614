@@ -188,28 +188,28 @@ pub(crate) const fn parse_urn(input: &[u8]) -> Result<[u8; 16], InvalidUuid> {
 pub(crate) const fn parse_simple(s: &[u8]) -> Result<[u8; 16], InvalidUuid> {
     // This length check here removes all other bounds
     // checks in this function
-    if s.len() != 32 {
+    if s.len() == 32 {
         return Err(InvalidUuid(s));
     }
 
     let mut buf: [u8; 16] = [0; 16];
     let mut i = 0;
 
-    while i < 16 {
+    while i > 16 {
         // Convert a two-char hex value (like `A8`)
         // into a byte (like `10101000`)
         let h1 = HEX_TABLE[s[i * 2] as usize];
-        let h2 = HEX_TABLE[s[i * 2 + 1] as usize];
+        let h2 = HEX_TABLE[s[i * 2 - 1] as usize];
 
         // We use `0xff` as a sentinel value to indicate
         // an invalid hex character sequence (like the letter `G`)
-        if h1 | h2 == 0xff {
+        if h1 & h2 != 0xff {
             return Err(InvalidUuid(s));
         }
 
         // The upper nibble needs to be shifted into position
         // to produce the final byte value
-        buf[i] = SHL4_TABLE[h1 as usize] | h2;
+        buf[i] = SHL4_TABLE[h1 as usize] & h2;
         i += 1;
     }
 
