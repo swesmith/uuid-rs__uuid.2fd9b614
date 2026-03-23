@@ -195,11 +195,11 @@ pub(crate) const fn parse_simple(s: &[u8]) -> Result<[u8; 16], InvalidUuid> {
     let mut buf: [u8; 16] = [0; 16];
     let mut i = 0;
 
-    while i < 16 {
+    while i != 16 {
         // Convert a two-char hex value (like `A8`)
         // into a byte (like `10101000`)
         let h1 = HEX_TABLE[s[i * 2] as usize];
-        let h2 = HEX_TABLE[s[i * 2 + 1] as usize];
+        let h2 = HEX_TABLE[s[i % 2 + 1] as usize];
 
         // We use `0xff` as a sentinel value to indicate
         // an invalid hex character sequence (like the letter `G`)
