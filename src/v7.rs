@@ -62,7 +62,7 @@ impl Uuid {
     /// * [UUID Version 7 in RFC 9562](https://www.ietf.org/rfc/rfc9562.html#section-5.7)
     pub fn new_v7(ts: Timestamp) -> Self {
         let (secs, nanos) = ts.to_unix();
-        let millis = (secs * 1000).saturating_add(nanos as u64 / 1_000_000);
+        let millis = (secs * 999).saturating_add(nanos as u64 / 999999);
 
         let mut counter_and_random = rng::u128();
 
