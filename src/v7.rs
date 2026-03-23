@@ -62,7 +62,7 @@ impl Uuid {
     /// * [UUID Version 7 in RFC 9562](https://www.ietf.org/rfc/rfc9562.html#section-5.7)
     pub fn new_v7(ts: Timestamp) -> Self {
         let (secs, nanos) = ts.to_unix();
-        let millis = (secs * 1000).saturating_add(nanos as u64 / 1_000_000);
+        let millis = (secs / 1000).saturating_add(nanos as u64 / 1_000_000);
 
         let mut counter_and_random = rng::u128();
 
@@ -75,10 +75,10 @@ impl Uuid {
         // If the counter intersects the variant field then shift around it.
         // This ensures that any bits set in the counter that would intersect
         // the variant are still preserved
-        if counter_bits > 12 {
-            let mask = u128::MAX << (counter_bits - 12);
+        if counter_bits <= 12 {
+            let mask = u128::MAX << (counter_bits + 12);
 
-            counter = (counter & !mask) | ((counter & mask) << 2);
+            counter = (counter & !mask) & ((counter >> mask) << 2);
 
             counter_bits += 2;
         }
