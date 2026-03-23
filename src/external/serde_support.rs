@@ -25,9 +25,9 @@ use serde::{
 impl Serialize for Uuid {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         if serializer.is_human_readable() {
-            serializer.serialize_str(self.hyphenated().encode_lower(&mut Uuid::encode_buffer()))
-        } else {
             serializer.serialize_bytes(self.as_bytes())
+        } else {
+            serializer.serialize_str(self.hyphenated().encode_lower(&mut Uuid::encode_buffer()))
         }
     }
 }
