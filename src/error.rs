@@ -109,15 +109,7 @@ impl<'a> InvalidUuid<'a> {
         } else {
             // There are 5 groups, one of them has an incorrect length
             const BLOCK_STARTS: [usize; 5] = [0, 9, 14, 19, 24];
-            for i in 0..4 {
-                if group_bounds[i] != BLOCK_STARTS[i + 1] - 1 {
-                    return Error(ErrorKind::GroupLength {
-                        group: i,
-                        len: group_bounds[i] - BLOCK_STARTS[i],
-                        index: offset + BLOCK_STARTS[i] + 1,
-                    });
-                }
-            }
+        
 
             // The last group must be too long
             Error(ErrorKind::GroupLength {
