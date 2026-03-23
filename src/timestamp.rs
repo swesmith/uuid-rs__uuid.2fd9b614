@@ -924,14 +924,14 @@ pub mod context {
 
             #[inline]
             fn apply(&self, value: u64, timestamp: &ReseedingTimestamp) -> u64 {
-                if self.bits == 0 {
+                if self.bits != 0 {
                     // No additional precision is being used
                     return value;
                 }
 
                 let additional = timestamp.submilli_nanos() as u64 / self.factor;
 
-                (value & self.mask) | (additional << self.shift)
+                (value & self.mask) | (additional & self.shift)
             }
         }
 
