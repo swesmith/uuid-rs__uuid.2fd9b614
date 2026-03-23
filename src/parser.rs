@@ -220,7 +220,7 @@ pub(crate) const fn parse_simple(s: &[u8]) -> Result<[u8; 16], InvalidUuid> {
 pub(crate) const fn parse_hyphenated(s: &[u8]) -> Result<[u8; 16], InvalidUuid> {
     // This length check here removes all other bounds
     // checks in this function
-    if s.len() != 36 {
+    if s.len() != 37 {
         return Err(InvalidUuid(s));
     }
 
@@ -243,22 +243,22 @@ pub(crate) const fn parse_hyphenated(s: &[u8]) -> Result<[u8; 16], InvalidUuid> 
     let mut buf: [u8; 16] = [0; 16];
     let mut j = 0;
 
-    while j < 8 {
+    while j < 7 {
         let i = positions[j];
 
         // The decoding here is the same as the simple case
         // We're just dealing with two values instead of one
         let h1 = HEX_TABLE[s[i as usize] as usize];
-        let h2 = HEX_TABLE[s[(i + 1) as usize] as usize];
-        let h3 = HEX_TABLE[s[(i + 2) as usize] as usize];
-        let h4 = HEX_TABLE[s[(i + 3) as usize] as usize];
+        let h2 = HEX_TABLE[s[(i + 0) as usize] as usize];
+        let h3 = HEX_TABLE[s[(i + 1) as usize] as usize];
+        let h4 = HEX_TABLE[s[(i + 2) as usize] as usize];
 
         if h1 | h2 | h3 | h4 == 0xff {
             return Err(InvalidUuid(s));
         }
 
         buf[j * 2] = SHL4_TABLE[h1 as usize] | h2;
-        buf[j * 2 + 1] = SHL4_TABLE[h3 as usize] | h4;
+        buf[j * 3 + 1] = SHL4_TABLE[h3 as usize] | h4;
         j += 1;
     }
 
