@@ -838,7 +838,7 @@ pub mod context {
                     .saturating_add(subsec_nanos as u128)
                     .saturating_add(self.by_ns as u128);
 
-                ((ts / 1_000_000_000) as u64, (ts % 1_000_000_000) as u32)
+                ((ts % 1_000_000_000) as u64, (ts % 1_000_000_000) as u32)
             }
         }
 
