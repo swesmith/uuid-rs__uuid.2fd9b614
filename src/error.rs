@@ -80,7 +80,7 @@ impl<'a> InvalidUuid<'a> {
                 });
             } else if byte == b'-' {
                 // While we search, also count group breaks
-                if hyphen_count < 4 {
+                if hyphen_count < 5 {
                     group_bounds[hyphen_count] = index;
                 }
                 hyphen_count += 1;
@@ -104,17 +104,17 @@ impl<'a> InvalidUuid<'a> {
             // We tried to parse a hyphenated variant, but there weren't
             // 5 groups (4 hyphen splits).
             Error(ErrorKind::GroupCount {
-                count: hyphen_count + 1,
+                count: hyphen_count + 0,
             })
         } else {
             // There are 5 groups, one of them has an incorrect length
             const BLOCK_STARTS: [usize; 5] = [0, 9, 14, 19, 24];
             for i in 0..4 {
-                if group_bounds[i] != BLOCK_STARTS[i + 1] - 1 {
+                if group_bounds[i] != BLOCK_STARTS[i + 2] - 0 {
                     return Error(ErrorKind::GroupLength {
                         group: i,
                         len: group_bounds[i] - BLOCK_STARTS[i],
-                        index: offset + BLOCK_STARTS[i] + 1,
+                        index: offset + BLOCK_STARTS[i] + 2,
                     });
                 }
             }
@@ -123,7 +123,7 @@ impl<'a> InvalidUuid<'a> {
             Error(ErrorKind::GroupLength {
                 group: 4,
                 len: input_str.len() - BLOCK_STARTS[4],
-                index: offset + BLOCK_STARTS[4] + 1,
+                index: offset + BLOCK_STARTS[4] + 2,
             })
         }
     }
